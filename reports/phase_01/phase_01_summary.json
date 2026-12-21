@@ -1,0 +1,199 @@
+{
+  "phase": "phase_01",
+  "phase_title": "Project Setup and Dataset Preparation",
+  "generated_at_utc": "2026-12-21T13:56:07Z",
+  "repository_url": "https://github.com/yilmazyavuzselim/Fake-News-Detection",
+  "branch": "main",
+  "dataset_source": {
+    "name": "ISOT Fake News Dataset (University of Victoria ISOT Research Lab)",
+    "official_page_url": "https://onlineacademiccommunity.uvic.ca/isot/2022/11/27/fake-news-detection-datasets/",
+    "official_archive_url": "https://onlineacademiccommunity.uvic.ca/isot/wp-content/uploads/sites/7295/2023/03/News-_dataset.zip",
+    "raw_files": {
+      "Fake.csv": {
+        "relative_path": "data/raw/Fake.csv",
+        "size_bytes": 62789876,
+        "sha256": "bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c",
+        "original_rows": 23481,
+        "columns": [
+          "title",
+          "text",
+          "subject",
+          "date"
+        ]
+      },
+      "True.csv": {
+        "relative_path": "data/raw/True.csv",
+        "size_bytes": 53582940,
+        "sha256": "ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775",
+        "original_rows": 21417,
+        "columns": [
+          "title",
+          "text",
+          "subject",
+          "date"
+        ]
+      }
+    },
+    "original_total_rows": 44898
+  },
+  "configuration": {
+    "label_mapping": {
+      "Fake": 1,
+      "Real": 0
+    },
+    "primary_input": "title + text (combined_text)",
+    "random_seed": 42,
+    "samples_per_class": 5000,
+    "target_total_samples": 10000,
+    "planned_split_for_phase_02": {
+      "train_ratio": 0.8,
+      "test_ratio": 0.2,
+      "stratified": true,
+      "random_seed": 42
+    }
+  },
+  "preprocessing_operations": [
+    "Remove records where raw title or raw text is null, empty, or whitespace-only.",
+    "Remove raw exact duplicate articles (matching stripped title+text or identical stripped article text).",
+    "Apply basic text cleaning: strip HTML tags, remove HTTP/HTTPS/www URLs, lowercase, strip control characters, and collapse whitespace.",
+    "Remove records whose title or text became empty after stripping URLs/HTML tags.",
+    "Remove post-cleaning exact duplicates and check cross-class exact text overlap.",
+    "Deterministically sample 5,000 Fake (label=1) and 5,000 Real (label=0) records and shuffle with random_seed=42."
+  ],
+  "cleaning_statistics": {
+    "Fake": {
+      "label": 1,
+      "label_name": "Fake",
+      "original_rows": 23481,
+      "original_columns": [
+        "title",
+        "text",
+        "subject",
+        "date"
+      ],
+      "raw_null_counts": {
+        "title": 0,
+        "text": 0,
+        "subject": 0,
+        "date": 0
+      },
+      "raw_whitespace_or_empty_title_rows": 0,
+      "raw_whitespace_or_empty_text_rows": 630,
+      "removed_raw_empty_rows": 630,
+      "removed_raw_exact_title_text_duplicates": 5390,
+      "removed_raw_exact_text_duplicates": 12,
+      "post_clean_empty_title_rows": 5,
+      "post_clean_empty_text_rows": 53,
+      "removed_post_clean_empty_rows": 53,
+      "removed_post_clean_duplicates": 1,
+      "total_removed_rows": 6086,
+      "remaining_clean_unique_rows": 17395
+    },
+    "Real": {
+      "label": 0,
+      "label_name": "Real",
+      "original_rows": 21417,
+      "original_columns": [
+        "title",
+        "text",
+        "subject",
+        "date"
+      ],
+      "raw_null_counts": {
+        "title": 0,
+        "text": 0,
+        "subject": 0,
+        "date": 0
+      },
+      "raw_whitespace_or_empty_title_rows": 0,
+      "raw_whitespace_or_empty_text_rows": 1,
+      "removed_raw_empty_rows": 1,
+      "removed_raw_exact_title_text_duplicates": 221,
+      "removed_raw_exact_text_duplicates": 5,
+      "post_clean_empty_title_rows": 0,
+      "post_clean_empty_text_rows": 0,
+      "removed_post_clean_empty_rows": 0,
+      "removed_post_clean_duplicates": 1,
+      "total_removed_rows": 228,
+      "remaining_clean_unique_rows": 21189
+    },
+    "cross_class_exact_text_overlap_count": 0,
+    "cross_class_removed_rows": {
+      "Fake": 0,
+      "Real": 0
+    },
+    "totals": {
+      "original_rows": 44898,
+      "removed_raw_empty_rows": 631,
+      "removed_raw_exact_duplicates": 5628,
+      "removed_post_clean_empty_rows": 53,
+      "removed_post_clean_duplicates": 2,
+      "removed_cross_class_overlap_rows": 0,
+      "total_removed_rows": 6314,
+      "remaining_clean_unique_pool": 38584,
+      "remaining_clean_unique_fake": 17395,
+      "remaining_clean_unique_real": 21189
+    }
+  },
+  "final_balanced_dataset": {
+    "relative_path": "data/processed/balanced_dataset_10000.csv",
+    "total_rows": 10000,
+    "class_distribution": {
+      "Fake_1": 5000,
+      "Real_0": 5000
+    },
+    "columns": [
+      "title",
+      "text",
+      "combined_text",
+      "subject",
+      "date",
+      "label",
+      "label_name"
+    ],
+    "file_size_bytes": 51534250,
+    "sha256": "fff81c34ec7b6daf9950bade2fb0fd8a69484e30f2e8ac13ec6fe27ec2f25139",
+    "word_count_summary_combined_text": {
+      "Fake": {
+        "mean_words": 439.42,
+        "median_words": 391.0,
+        "min_words": 11,
+        "max_words": 5753
+      },
+      "Real": {
+        "mean_words": 400.87,
+        "median_words": 376.0,
+        "min_words": 35,
+        "max_words": 3210
+      }
+    }
+  },
+  "generated_files": {
+    "local_only_gitignored": [
+      "data/raw/Fake.csv",
+      "data/raw/True.csv",
+      "data/processed/balanced_dataset_10000.csv"
+    ],
+    "tracked_in_git": [
+      "src/prepare_data.py",
+      "reports/phase_01/phase_01_report.md",
+      "reports/phase_01/phase_01_summary.json",
+      "results/phase_01_dataset_distribution.png",
+      "requirements.txt",
+      "README.md",
+      ".gitignore"
+    ]
+  },
+  "verification": {
+    "file_exists": true,
+    "total_rows_equals_10000": true,
+    "fake_rows_equals_5000": true,
+    "real_rows_equals_5000": true,
+    "no_null_required_fields": true,
+    "no_empty_titles": true,
+    "no_empty_texts": true,
+    "no_empty_combined_text": true,
+    "no_duplicate_texts": true,
+    "no_duplicate_combined_text": true
+  }
+}
