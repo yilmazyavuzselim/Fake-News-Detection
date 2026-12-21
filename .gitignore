@@ -1,0 +1,116 @@
+# =============================================================================
+# Datasets (Raw and Processed must remain local)
+# =============================================================================
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# =============================================================================
+# Trained Models, Binaries, Pickles, and Checkpoints
+# =============================================================================
+models/*
+!models/.gitkeep
+checkpoints/
+*.pkl
+*.pickle
+*.joblib
+*.sav
+*.bin
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# =============================================================================
+# Python Bytecode, Caches, and Packaging
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# =============================================================================
+# Virtual Environments
+# =============================================================================
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# =============================================================================
+# Testing, Jupyter, and Tooling Caches
+# =============================================================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.ipynb_checkpoints/
+
+# =============================================================================
+# Temporary Files and OS/IDE Artifacts
+# =============================================================================
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# =============================================================================
+# Secrets, Credentials, and Environment Variables
+# =============================================================================
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.token
+secrets.*
+credentials.*
+*credentials*.json
+kaggle.json
+.kaggle/
