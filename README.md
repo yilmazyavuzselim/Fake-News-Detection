@@ -4,12 +4,21 @@ A university Natural Language Processing (NLP) and Machine Learning project for 
 
 ---
 
+## Final Project Deliverables (Turkish Academic Report & Presentation)
+
+- **Final Academic Report (Markdown):** [reports/final/Fake_News_Detection_Final_Report.md](reports/final/Fake_News_Detection_Final_Report.md)
+- **Final Academic Report (Word / DOCX):** [reports/final/Fake_News_Detection_Final_Report.docx](reports/final/Fake_News_Detection_Final_Report.docx)
+- **Final Presentation (PowerPoint / PPTX, 16:9):** [presentations/final/Fake_News_Detection_Final_Presentation.pptx](presentations/final/Fake_News_Detection_Final_Presentation.pptx)
+- **Final Turkish Figures:** [reports/final/figures/](reports/final/figures/)
+
+---
+
 ## 1. Objectives
 
 1. Prepare a clean, deduplicated, and balanced **10,000-article** benchmark subset (`5,000 Fake` + `5,000 Real`) from the official University of Victoria ISOT Fake News Dataset using a reproducible single-command pipeline (`random_seed = 42`).
 2. Extract **TF-IDF (unigram + bigram)** text representations from combined article `title` and `text`, fitting the vectorizer strictly on the **80% stratified training set** to prevent data leakage.
 3. Train, evaluate, and compare **Multinomial Naive Bayes** and **Logistic Regression** on the held-out **20% stratified test set** using **Accuracy**, **Precision**, **Recall**, **F1-score**, and **Confusion Matrices**.
-4. Maintain transparent, phase-by-phase documentation, structured JSON/CSV summaries, and evaluation figures on GitHub for external review.
+4. Document the complete experimental workflow, empirical findings, and scientific limitations (distinguishing corpus-based text classification from real-time fact-checking) in a formal academic report and presentation.
 
 ---
 
@@ -31,17 +40,17 @@ A university Natural Language Processing (NLP) and Machine Learning project for 
 
 ---
 
-## 3. Methods and Phase 02 Results Summary
+## 3. Methods and Experimental Results Summary
 
 - **Preprocessing:** Lightweight, deterministic text cleaning (HTML tag removal, URL removal, lowercasing, control-character removal, whitespace normalization) plus empty-record and exact-duplicate removal.
 - **Stratified Split:** 80% training (`8,000` records: `4,000` Fake / `4,000` Real) and 20% test (`2,000` records: `1,000` Fake / `1,000` Real) with `random_state = 42`.
 - **Feature Extraction:** `TfidfVectorizer(ngram_range=(1, 2), lowercase=True, max_features=100000, sublinear_tf=True)` fit **exclusively on training text** (`100,000` extracted features: `20,096` unigrams + `79,904` bigrams).
-- **Held-Out Test Set Performance (`n = 2,000`, Positive Class: `Fake = 1`):**
+- **Held-Out Test Set Performance (`n = 2,000`, Positive Class: `Fake = 1`, Confusion Matrix Order: `[Real, Fake]`):**
 
-| Model | Accuracy | Precision (`Fake=1`) | Recall (`Fake=1`) | F1-Score (`Fake=1`) | Confusion Matrix `[TN, FP; FN, TP]` | Train Time | Predict Time |
+| Model | Accuracy | Precision (`Fake=1`) | Recall (`Fake=1`) | F1-Score (`Fake=1`) | Confusion Matrix `[[TN, FP], [FN, TP]]` | Train Time | Predict Time |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Multinomial Naive Bayes** | `0.9610` | `0.9564` | `0.9660` | `0.9612` | `[956, 44; 34, 966]` | `0.0139 s` | `0.0067 s` |
-| **Logistic Regression** | **`0.9800`** | **`0.9810`** | **`0.9790`** | **`0.9800`** | **`[981, 19; 21, 979]`** | `0.3810 s` | `0.0027 s` |
+| **Multinomial Naive Bayes** | `0.9610` | `0.9564` | `0.9660` | `0.9612` | `[[956, 44], [34, 966]]` | `0.013934 s` | `0.006700 s` |
+| **Logistic Regression** | **`0.9800`** | **`0.9810`** | **`0.9790`** | **`0.9800`** | **`[[981, 19], [21, 979]]`** | `0.380967 s` | **`0.002689 s`** |
 
 ---
 
@@ -53,6 +62,9 @@ Fake News Detection/
 │   ├── raw/                  # Local only: Fake.csv, True.csv (gitignored)
 │   └── processed/            # Local only: balanced_dataset_10000.csv (gitignored)
 ├── models/                   # Local only: tfidf_vectorizer, naive_bayes, logistic_regression (.joblib, gitignored)
+├── presentations/
+│   └── final/
+│       └── Fake_News_Detection_Final_Presentation.pptx
 ├── results/                  # Tracked figures and evaluation summaries
 │   ├── phase_01_dataset_distribution.png
 │   └── phase_02/
@@ -70,6 +82,13 @@ Fake News Detection/
 │   │   └── phase_02_summary.json
 │   ├── phase_03/
 │   └── final/
+│       ├── Fake_News_Detection_Final_Report.docx
+│       ├── Fake_News_Detection_Final_Report.md
+│       └── figures/
+│           ├── sekil_01_veri_hazirlama_dagilimi.png
+│           ├── sekil_02_proje_is_akisi.png
+│           ├── sekil_03_model_performans_karsilastirmasi.png
+│           └── sekil_04_karmasiklik_matrisleri.png
 ├── src/
 │   ├── prepare_data.py       # Phase 01: dataset download, cleaning & balanced sampling
 │   ├── train.py              # Phase 02: stratified split, leakage-free TF-IDF & model training
@@ -118,11 +137,10 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 
 ---
 
-## 6. Project Phases and Report Links
+## 6. Project Phases and Deliverable Links
 
-| Phase | Description | Status | Reports, Summaries & Figures |
+| Phase | Description | Status | Reports, Summaries & Deliverables |
 | :--- | :--- | :---: | :--- |
 | **Phase 01** | Project Setup and Dataset Preparation | **Completed** | [Markdown Report](reports/phase_01/phase_01_report.md) · [JSON Summary](reports/phase_01/phase_01_summary.json) · [Distribution Chart](results/phase_01_dataset_distribution.png) |
 | **Phase 02** | NLP Feature Extraction and Model Training | **Completed** | [Markdown Report](reports/phase_02/phase_02_report.md) · [JSON Summary](reports/phase_02/phase_02_summary.json) · [Comparison CSV](results/phase_02/model_comparison.csv) · [Comparison JSON](results/phase_02/model_comparison.json) · [Comparison Chart](results/phase_02/model_comparison.png) · [NB Confusion Matrix](results/phase_02/confusion_matrix_naive_bayes.png) · [LR Confusion Matrix](results/phase_02/confusion_matrix_logistic_regression.png) |
-| **Phase 03** | Deeper Analysis, Error Inspection & Evaluation | Planned | *Pending Phase 02 review* |
-| **Final** | Final Project Consolidation & Academic Report | Planned | *Pending* |
+| **Final** | Turkish Academic Report & Presentation | **Completed** | [Final Markdown Report](reports/final/Fake_News_Detection_Final_Report.md) · [Final Word Report (.docx)](reports/final/Fake_News_Detection_Final_Report.docx) · [Final Presentation (.pptx)](presentations/final/Fake_News_Detection_Final_Presentation.pptx) |
