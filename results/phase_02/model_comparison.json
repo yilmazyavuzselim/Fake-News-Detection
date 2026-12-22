@@ -1,0 +1,120 @@
+{
+  "phase": "phase_02",
+  "evaluated_at_utc": "2026-12-22T15:25:40Z",
+  "positive_class": "Fake (label=1)",
+  "negative_class": "Real (label=0)",
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "feature_count": 100000,
+  "tfidf_test_transform_time_seconds": 0.87838,
+  "models": {
+    "multinomial_naive_bayes": {
+      "model_key": "multinomial_naive_bayes",
+      "model_name": "Multinomial Naive Bayes",
+      "estimator_class": "sklearn.naive_bayes.MultinomialNB",
+      "artifact_path": "models/naive_bayes.joblib",
+      "configuration": {
+        "alpha": 1.0,
+        "fit_prior": true,
+        "class_prior": null
+      },
+      "train_samples": 8000,
+      "test_samples": 2000,
+      "feature_count": 100000,
+      "training_time_seconds": 0.013934,
+      "prediction_time_seconds": 0.0067,
+      "positive_class": "Fake (label=1)",
+      "negative_class": "Real (label=0)",
+      "metrics": {
+        "accuracy": 0.961,
+        "precision_fake": 0.956436,
+        "recall_fake": 0.966,
+        "f1_fake": 0.961194,
+        "precision_real": 0.965657,
+        "recall_real": 0.956,
+        "f1_real": 0.960804,
+        "macro_f1": 0.960999
+      },
+      "confusion_matrix": {
+        "labels_order": [
+          "Real (0)",
+          "Fake (1)"
+        ],
+        "matrix": [
+          [
+            956,
+            44
+          ],
+          [
+            34,
+            966
+          ]
+        ],
+        "true_negatives_real_as_real": 956,
+        "false_positives_real_as_fake": 44,
+        "false_negatives_fake_as_real": 34,
+        "true_positives_fake_as_fake": 966
+      }
+    },
+    "logistic_regression": {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "estimator_class": "sklearn.linear_model.LogisticRegression",
+      "artifact_path": "models/logistic_regression.joblib",
+      "configuration": {
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "liblinear"
+      },
+      "train_samples": 8000,
+      "test_samples": 2000,
+      "feature_count": 100000,
+      "training_time_seconds": 0.380967,
+      "prediction_time_seconds": 0.002689,
+      "positive_class": "Fake (label=1)",
+      "negative_class": "Real (label=0)",
+      "metrics": {
+        "accuracy": 0.98,
+        "precision_fake": 0.980962,
+        "recall_fake": 0.979,
+        "f1_fake": 0.97998,
+        "precision_real": 0.979042,
+        "recall_real": 0.981,
+        "f1_real": 0.98002,
+        "macro_f1": 0.98
+      },
+      "confusion_matrix": {
+        "labels_order": [
+          "Real (0)",
+          "Fake (1)"
+        ],
+        "matrix": [
+          [
+            981,
+            19
+          ],
+          [
+            21,
+            979
+          ]
+        ],
+        "true_negatives_real_as_real": 981,
+        "false_positives_real_as_fake": 19,
+        "false_negatives_fake_as_real": 21,
+        "true_positives_fake_as_fake": 979
+      },
+      "converged_iterations": [
+        5
+      ]
+    }
+  },
+  "metric_differences": {
+    "logistic_regression_minus_naive_bayes": {
+      "accuracy": 0.019,
+      "precision_fake": 0.024526,
+      "recall_fake": 0.013,
+      "f1_fake": 0.018786
+    }
+  },
+  "best_model_by_fake_f1": "Logistic Regression"
+}

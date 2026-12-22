@@ -6,6 +6,7 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 *.csv
+!results/**/*.csv
 *.tsv
 *.parquet
 *.feather
