@@ -134,13 +134,3 @@ uv pip install --python .venv\Scripts\python.exe -r requirements.txt
 .\.venv\Scripts\python.exe src\train.py
 .\.venv\Scripts\python.exe src\evaluate.py
 ```
-
----
-
-## 6. Project Phases and Deliverable Links
-
-| Phase | Description | Status | Reports, Summaries & Deliverables |
-| :--- | :--- | :---: | :--- |
-| **Phase 01** | Project Setup and Dataset Preparation | **Completed** | [Markdown Report](reports/phase_01/phase_01_report.md) · [JSON Summary](reports/phase_01/phase_01_summary.json) · [Distribution Chart](results/phase_01_dataset_distribution.png) |
-| **Phase 02** | NLP Feature Extraction and Model Training | **Completed** | [Markdown Report](reports/phase_02/phase_02_report.md) · [JSON Summary](reports/phase_02/phase_02_summary.json) · [Comparison CSV](results/phase_02/model_comparison.csv) · [Comparison JSON](results/phase_02/model_comparison.json) · [Comparison Chart](results/phase_02/model_comparison.png) · [NB Confusion Matrix](results/phase_02/confusion_matrix_naive_bayes.png) · [LR Confusion Matrix](results/phase_02/confusion_matrix_logistic_regression.png) |
-| **Final** | Turkish Academic Report & Presentation | **Completed** | [Final Markdown Report](reports/final/Fake_News_Detection_Final_Report.md) · [Final Word Report (.docx)](reports/final/Fake_News_Detection_Final_Report.docx) · [Final Presentation (.pptx)](presentations/final/Fake_News_Detection_Final_Presentation.pptx) |
